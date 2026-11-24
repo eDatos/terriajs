@@ -227,8 +227,12 @@ export interface ConfigParameters {
    * token will not be shared with others.
    */
   cesiumIonAllowSharingAddedAssets?: boolean;
-  /* An API key for the EDATOS Pelias API. This is used to access the EDATOS geocoding service. */
+  /* An API key for the EDATOS services. Sent as the `api-key` header to the EDATOS geocoding service and, by the eDatos plugin, to the URLs in `sendHeadersUrls`. */
   edatosTerriaApiKey?: string;
+  /* Sent as the `appId` header by the eDatos plugin to the URLs in `sendHeadersUrls`. */
+  edatosTerriaAppId?: string;
+  /* URL prefixes that get the `api-key` and `appId` headers from the eDatos plugin. A prefix matches whole path segments. */
+  sendHeadersUrls?: string[];
   /**
    * A [Bing Maps API key](https://msdn.microsoft.com/en-us/library/ff428642.aspx) used for requesting Bing Maps base maps and using the Bing Maps geocoder for searching. It is your responsibility to request a key and comply with all terms and conditions.
    */
@@ -548,6 +552,8 @@ export default class Terria {
     cesiumIonLoginTokenPersistence: "page",
     cesiumIonAllowSharingAddedAssets: false,
     edatosTerriaApiKey: undefined,
+    edatosTerriaAppId: undefined,
+    sendHeadersUrls: undefined,
     bingMapsKey: undefined,
     hideTerriaLogo: false,
     brandBarElements: undefined,
